@@ -1,0 +1,12 @@
+# Simulation outputs (regenerated every run)
+*.vcd
+*.fst
+sim
+*.vvp
+
+# Vivado
+*.jou
+*.log
+*.str
+.Xil/
+xsim.dir/
