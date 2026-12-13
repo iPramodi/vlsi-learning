@@ -28,3 +28,12 @@ cd 01-d-flip-flop
 .\run_xsim.ps1        # text output
 .\run_xsim.ps1 -Gui   # waveform
 ```
+
+To open a folder as a Vivado project (made the first time, opened after that):
+
+```
+cd 01-d-flip-flop
+..\tools\open_vivado.ps1
+```
+
+`*.v` go in as design sources and `tb_*.v` as simulation sources. They're linked, not copied, so edits in Vivado land in the repo. The project folder (`project_*`) is ignored by git.
