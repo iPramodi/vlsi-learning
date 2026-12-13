@@ -4,6 +4,15 @@
 sim
 *.vvp
 
+# Vivado GUI projects (generated; the lesson .v files are the source of truth)
+project_*/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.sim/
+*.runs/
+*.gen/
+
 # Vivado
 *.jou
 *.log
