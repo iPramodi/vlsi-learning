@@ -14,10 +14,10 @@ if {[file exists $xpr]} {
 # artix-7 on the nexys a7-100t
 create_project $name "$dir/$name" -part xc7a100tcsg324-1
 
-set tbs  [glob -nocomplain -directory $dir tb_*.v]
+set tbs  {}
 set srcs {}
 foreach f [glob -nocomplain -directory $dir *.v] {
-    if {[lsearch -exact $tbs $f] < 0} { lappend srcs $f }
+    if {[string match -nocase tb_* [file tail $f]]} { lappend tbs $f } else { lappend srcs $f }
 }
 
 if {[llength $srcs]} { add_files -norecurse $srcs }
