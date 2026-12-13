@@ -10,3 +10,7 @@ sim
 *.str
 .Xil/
 xsim.dir/
+*.pb
+*.wdb
+webtalk*
+.Xil/

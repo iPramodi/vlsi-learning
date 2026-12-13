@@ -13,9 +13,10 @@ module tb_dff;
     always #5 clk = ~clk;   // period 10 ns -> 100 MHz
 
     initial begin
+        $timeformat(-9, 0, " ns", 6);   // print times in ns
         $dumpfile("dff.vcd");   // waveform file for GTKWave
         $dumpvars(0, tb_dff);
-        $monitor("t=%0t  clk=%b  d=%b  q=%b", $time, clk, d, q);
+        $monitor("t=%t  clk=%b  d=%b  q=%b", $time, clk, d, q);
 
         #8  d = 1;   // between edges: q must stay old until t=15
         #10 d = 0;   // t=18: q must stay 1 until t=25

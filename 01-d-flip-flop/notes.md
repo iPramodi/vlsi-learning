@@ -22,5 +22,26 @@ always @(posedge clk)
 
 Flip-flops use `<=` (non-blocking assignment). Why: a later lesson.
 
-## Still to do
-- [ ] Run the simulation and check in the waveform that q changes only at rising edges
+## What finally made it click
+- **D is an input.** It comes from outside (another circuit, or the testbench). It does not follow the clock; it changes whenever its source changes it.
+- **The clock is a separate input.** It ticks on its own schedule.
+- **Save-button picture:** D = what I'm typing, Q = the saved file, clock edge = pressing Save. Typing doesn't change the saved file until I press Save.
+
+## Recipe: what is Q at time T?
+1. Find the last rising edge at or before T.
+2. Q = the value D had just before that edge.
+
+## Two timing words
+- **Setup time:** D must be steady a tiny moment *before* the edge. If D changes too late, it's caught at the next edge.
+- **Clock-to-Q delay:** after the edge, Q takes a tiny moment to show the new value.
+
+## Missed pulse
+If D changes and changes back between two edges (for example 1 only from 5 to 8, edges at 0 and 10), the flip-flop never sees it.
+
+## Simulation result (Vivado xsim)
+Rising edges at 5, 15, 25, 35 ns. Q changed only on those edges:
+- d=1 at 8 ns, but q became 1 only at the 15 ns edge.
+- d dropped to 0 from 18 to 22 ns, between edges, so q stayed 1: a missed pulse.
+- At t=0, q is `x` (unknown) because the flip-flop has not seen any edge yet.
+
+Run it: `.\run_xsim.ps1` (text) or `.\run_xsim.ps1 -Gui` (waveform window).
