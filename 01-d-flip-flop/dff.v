@@ -1,10 +1,10 @@
-// D flip-flop: stores 1 bit.
-// On every rising edge of clk, q copies d. Between edges, q holds its value.
+// d flip flop
+// q takes d on every rising edge of clk, holds it the rest of the time
 module dff (
     input  wire clk,
     input  wire d,
     output reg  q
 );
-    always @(posedge clk)   // on every rising edge of clk...
-        q <= d;             // ...copy d into q (non-blocking: use <= for flip-flops)
+    always @(posedge clk)
+        q <= d;   // non-blocking for flops
 endmodule
