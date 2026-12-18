@@ -1,6 +1,6 @@
 module tb_shift3;
     reg clk=0;
-    reg d;
+    reg d=0;
     wire q1;
     wire q2;
     wire q3;
