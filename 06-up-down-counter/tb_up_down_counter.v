@@ -16,7 +16,7 @@ always
 
 initial
 begin
-$monitor("clk = %b, rst=%b, en= %b, up = %b",clk, rst, en, up);
+$monitor("time=%0t clk=%b rst=%b en=%b up=%b q=%0d", $time, clk, rst, en, up, q);
 rst=1;
 #10;
 rst =1 ; en =1 ; up = 1;
