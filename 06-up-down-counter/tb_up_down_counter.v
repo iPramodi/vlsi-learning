@@ -16,7 +16,7 @@ always
 
 initial
 begin
-$monitor("clk = %b, rst=%b, en= %b, up = %b",clk, rst, en, up);
+$monitor("time=%0t clk=%b rst=%b en=%b up=%b q=%0d", $time, clk, rst, en, up, q);
 rst=1;
 #10;
 rst =1 ; en =1 ; up = 1;
@@ -36,7 +36,6 @@ rst =1 ; en =1 ; up = 1;
 #10 rst =0 ; en =1 ; up =1 ;
 #10 rst =0 ; en =1 ; up =1 ;
 
-#5;
 #10 rst =0 ; en =1 ; up =0 ;
 #10 rst =0 ; en =1 ; up =0 ;
 #10 rst =0 ; en =1 ; up =0 ;
@@ -53,11 +52,12 @@ rst =1 ; en =1 ; up = 1;
 #10 rst =0 ; en =1 ; up =0 ;
 #10 rst =0 ; en =1 ; up =0 ;
 #10 rst =0 ; en =1 ; up =0 ;
-#10;
- 
-
-
-$finish;
+#10 up = 1;             // goes from 15 back to 0
+#30 en = 0;             // pause
+#30 en = 1;
+#20 rst = 1;            // reset while counting
+#20 rst = 0;
+#20 $finish;
 
 end
 
