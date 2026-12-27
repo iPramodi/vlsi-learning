@@ -52,11 +52,12 @@ rst =1 ; en =1 ; up = 1;
 #10 rst =0 ; en =1 ; up =0 ;
 #10 rst =0 ; en =1 ; up =0 ;
 #10 rst =0 ; en =1 ; up =0 ;
-#10;
- 
-
-
-$finish;
+#10 up = 1;             // goes from 15 back to 0
+#30 en = 0;             // pause
+#30 en = 1;
+#20 rst = 1;            // reset while counting
+#20 rst = 0;
+#20 $finish;
 
 end
 
