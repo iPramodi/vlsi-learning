@@ -36,7 +36,6 @@ rst =1 ; en =1 ; up = 1;
 #10 rst =0 ; en =1 ; up =1 ;
 #10 rst =0 ; en =1 ; up =1 ;
 
-#5;
 #10 rst =0 ; en =1 ; up =0 ;
 #10 rst =0 ; en =1 ; up =0 ;
 #10 rst =0 ; en =1 ; up =0 ;
